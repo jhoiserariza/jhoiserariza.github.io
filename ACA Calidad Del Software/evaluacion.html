@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Modelo de evaluación cuantitativo de calidad de software (0-5) basado en ISO 25010." />
+        <meta name="author" content="Jhoiser Ariza" />
+        <title>Evaluación - ACA CALIDAD DEL SOFTWARE</title>
+        
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <link href="css/styles.css" rel="stylesheet" />
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <style>
+            /* Define el tamaño y márgenes de la página PDF */
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+
+            @media print {
+                body {
+                    background-color: #fff !important;
+                    -webkit-print-color-adjust: exact; /* Fuerza la impresión de colores en Chrome */
+                    print-color-adjust: exact; /* Estándar */
+                }
+                
+                /* Ocultar elementos no deseados en el PDF */
+                .navbar, 
+                footer, 
+                .report-buttons,
+                .final-score-screen { /* Oculta la versión de pantalla del resultado */
+                    display: none !important;
+                }
+
+                /* Mostrar la tarjeta y el resultado de impresión */
+                .printable-card {
+                    display: block !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                    width: 100% !important;
+                    padding: 0 !important;
+                }
+                
+                .final-score-print { /* Muestra la versión de PDF del resultado */
+                    display: block !important;
+                    text-align: center;
+                    padding-top: 2rem;
+                    border-top: 1px solid #eee;
+                }
+
+                #appNameForPrint {
+                    display: block !important;
+                    font-size: 1.5rem;
+                    font-weight: bold;
+                    margin-bottom: 1.5rem;
+                    text-align: center;
+                }
+
+                /* Asegurar que las insignias tengan color en el PDF */
+                .badge {
+                    background-color: #0d6efd !important;
+                    color: white !important;
+                }
+            }
+
+            /* Ocultar elementos de solo-impresión en la pantalla */
+            #appNameForPrint, 
+            .final-score-print {
+                display: none;
+            }
+
+            /* Contenedor para el gráfico de radar */
+            .chart-container {
+                position: relative;
+                height: 350px;
+                width: 100%;
+                max-width: 350px;
+                margin: auto;
+            }
+        </style>
+
+    </head>
+    
+    <body class="d-flex flex-column min-vh-100">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                
+                <a class="navbar-brand" href="index.html" id="titulo">ACA CALIDAD DEL SOFTWARE</a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+                        <li class="nav-item"><a class="nav-link" href="buscar.html">BUSCADOR</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="evaluacion.html">EVALUADOR CUANTITATIVO</a></li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                COMPONENTES DEL PROYECTO
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="normas.html">Normas</a></li>
+                                <li><a class="dropdown-item" href="modelos.html">Modelos</a></li>
+                                <li><a class="dropdown-item" href="estandares.html">Estándares</a></li>
+                                <li><a class="dropdown-item" href="codigo.html">Código y Programación</a></li>
+                                <li><a class="dropdown-item" href="timeline.html">Línea de Tiempo</a></li>
+                                <li><a class="dropdown-item" href="recursos.html">Recursos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="conclusiones.html">Conclusiones</a></li>
+                                <li><a class="dropdown-item" href="recomendaciones.html">Recomendaciones</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section class="py-5" id="evaluacion">
+            <div class="container px-lg-5">
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-10 bg-white rounded-3 shadow-sm p-4 p-lg-5 component-fade-in-up printable-card">
+
+                        <div class="text-center mb-4">
+                            <h2 class="display-5 fw-bold dynamic-gradient-text">Modelo de Evaluación Cuantitativo</h2>
+                            <p class="fs-5 text-muted mb-0">Un modelo para calificar la calidad del software de 0 a 5, basado en la norma ISO/IEC 25010.</p>
+                        </div>
+                        
+                        <div class="mb-4 p-4 bg-light rounded-3">
+                            <h4>Aplicativo Evaluado</h4>
+                            <label for="appName" class="form-label fw-bold">Nombre del Aplicativo Evaluado:</label>
+                            <input type="text" class="form-control" id="appName" placeholder="Ej: Duolingo, Moodle, Blackboard, etc.">
+                        </div>
+
+                        <h2 id="appNameForPrint">Reporte de Evaluación</h2>
+
+                        <form id="evaluationForm">
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-funcional">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        1. Adecuación Funcional
+                                        <span class="badge bg-primary" id="score-funcional">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="funcional">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="func-1"><label class="form-check-label" for="func-1">¿El software cumple con todos los requisitos funcionales especificados?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="func-2"><label class="form-check-label" for="func-2">¿Las funciones son completas (hacen todo lo que se espera)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="func-3"><label class="form-check-label" for="func-3">¿Las funciones son correctas (dan el resultado esperado)?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-fiabilidad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        2. Fiabilidad
+                                        <span class="badge bg-primary" id="score-fiabilidad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="fiabilidad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="fiab-1"><label class="form-check-label" for="fiab-1">¿El software se recupera limpiamente de fallos (ej. pérdida de conexión)?</Elabel></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="fiab-2"><label class="form-check-label" for="fiab-2">¿Es tolerante a errores (ej. no "explota" si el usuario ingresa un dato mal)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="fiab-3"><label class="form-check-label" for="fiab-3">¿El software funciona por largos períodos sin "colgarse" o fallar?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-usabilidad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        3. Usabilidad
+                                        <span class="badge bg-primary" id="score-usabilidad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="usabilidad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="usa-1"><label class="form-check-label" for="usa-1">¿La interfaz es clara, limpia y fácil de entender?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="usa-2"><label class="form-check-label" for="usa-2">¿La navegación es intuitiva y consistente en toda la app?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="usa-3"><label class="form-check-label" for="usa-3">¿Cumple con estándares básicos de accesibilidad (ej. buen contraste, tamaño de letra)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="usa-4"><label class="form-check-label" for="usa-4">¿El usuario recibe retroalimentación de sus acciones (ej. "Guardado")?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-eficiencia">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        4. Eficiencia de Desempeño
+                                        <span class="badge bg-primary" id="score-eficiencia">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="eficiencia">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="efi-1"><label class="form-check-label" for="efi-1">¿Los tiempos de respuesta son rápidos (ej. pantallas cargan en &lt; 3 seg)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="efi-2"><label class="form-check-label" for="efi-2">¿El consumo de recursos (CPU, memoria, batería) es bajo?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-mantenibilidad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        5. Mantenibilidad (Evaluación de Código)
+                                        <span class="badge bg-primary" id="score-mantenibilidad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="mantenibilidad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mant-1"><label class="form-check-label" for="mant-1">¿El código está bien estructurado y es modular?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mant-2"><label class="form-check-label" for="mant-2">¿Es fácil de modificar sin introducir nuevos errores?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mant-3"><label class="form-check-label" for="mant-3">¿El código está documentado y sigue estándares?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-portabilidad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        6. Portabilidad
+                                        <span class="badge bg-primary" id="score-portabilidad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="portabilidad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="port-1"><label class="form-check-label" for="port-1">¿Funciona correctamente en diferentes navegadores (Chrome, Firefox, Safari)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="port-2"><label class="form-check-label" for="port-2">¿Funciona en diferentes sistemas operativos (Windows, macOS, Linux)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="port-3"><label class="form-check-label" for="port-3">¿Es responsivo (se adapta bien a celulares y tablets)?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-seguridad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        7. Seguridad
+                                        <span class="badge bg-primary" id="score-seguridad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="seguridad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="seg-1"><label class="form-check-label" for="seg-1">¿Maneja contraseñas de forma segura (ej. no las guarda en texto plano)?</Elabel></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="seg-2"><label class="form-check-label" for="seg-2">¿Controla los accesos (un usuario no puede ver/editar datos de otro)?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="seg-3"><label class="form-check-label" for="seg-3">¿Protege contra ataques comunes (ej. SQL Injection, XSS)?</label></div>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header" id="heading-compatibilidad">
+                                    <h5 class="mb-0 d-flex justify-content-between">
+                                        8. Compatibilidad
+                                        <span class="badge bg-primary" id="score-compatibilidad">0 / 5</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body" data-group="compatibilidad">
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="comp-1"><label class="form-check-label" for="comp-1">¿Puede coexistir con otro software sin conflictos?</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="comp-2"><label class="form-check-label" for="comp-2">¿Puede intercambiar datos con otros sistemas (ej. exportar a PDF, Excel)?</label></div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="p-4 mt-4 bg-light rounded-3 final-score-screen">
+                            <h3 class="fw-bold text-center">Resultados de la Evaluación</h3>
+                            <div class="row align-items-center">
+                                <div class="col-md-5 text-center">
+                                    <h4 class="fw-bold">Calificación Final:</h4>
+                                    <h1 class="display-1 fw-bold dynamic-gradient-text" id="finalScoreScreen">0.0 / 5.0</h1>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="chart-container">
+                                        <canvas id="radarChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="final-score-print">
+                            <h3 class="fw-bold">Calificación Final del Aplicativo:</h3>
+                            <h1 class="display-1 fw-bold dynamic-gradient-text" id="finalScorePrint">0.0 / 5.0</h1>
+                        </div>
+
+                        <div class="row mt-4 report-buttons">
+                            <div class="col-md-6 mb-2">
+                                <button class="btn btn-primary w-100" id="printButton">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>Generar Reporte (PDF)
+                                </button>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <button class="btn btn-danger w-100" id="clearButton">
+                                    <i class="bi bi-trash me-2"></i>Borrar Evaluación
+                                </button>
+                            </div>
+                        </div>
+
+                    </div> 
+                </div>
+            </div>
+        </section> 
+
+        <footer class="py-3 bg-dark mt-auto">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Jhoiser Ariza ACA</p></div>
+        </footer>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const form = document.getElementById('evaluationForm');
+                const appNameInput = document.getElementById('appName');
+                const finalScoreScreenElement = document.getElementById('finalScoreScreen');
+                const finalScorePrintElement = document.getElementById('finalScorePrint');
+                const printButton = document.getElementById('printButton');
+                const clearButton = document.getElementById('clearButton');
+                const appNameForPrint = document.getElementById('appNameForPrint');
+
+                const scoreBadges = {
+                    funcional: document.getElementById('score-funcional'),
+                    fiabilidad: document.getElementById('score-fiabilidad'),
+                    usabilidad: document.getElementById('score-usabilidad'),
+                    eficiencia: document.getElementById('score-eficiencia'),
+                    mantenibilidad: document.getElementById('score-mantenibilidad'),
+                    portabilidad: document.getElementById('score-portabilidad'),
+                    seguridad: document.getElementById('score-seguridad'),
+                    compatibilidad: document.getElementById('score-compatibilidad')
+                };
+
+                const allCheckboxes = form.querySelectorAll('input[type="checkbox"]');
+                const chartContext = document.getElementById('radarChart').getContext('2d');
+                let myRadarChart; 
+
+                function updateRadarChart(scores) {
+                    const chartData = {
+                        labels: [
+                            '1. Funcional',
+                            '2. Fiabilidad',
+                            '3. Usabilidad',
+                            '4. Eficiencia',
+                            '5. Mantenibilidad',
+                            '6. Portabilidad',
+                            '7. Seguridad',
+                            '8. Compatibilidad'
+                        ],
+                        datasets: [{
+                            label: 'Puntaje de Calidad (de 0 a 5)',
+                            data: scores,
+                            backgroundColor: 'rgba(13, 110, 253, 0.2)',
+                            borderColor: 'rgba(13, 110, 253, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(13, 110, 253, 1)'
+                        }]
+                    };
+
+                    if (myRadarChart) {
+                        myRadarChart.destroy();
+                    }
+
+                    myRadarChart = new Chart(chartContext, {
+                        type: 'radar',
+                        data: chartData,
+                        options: {
+                            scales: {
+                                r: {
+                                    angleLines: {
+                                        display: true
+                                    },
+                                    suggestedMin: 0,
+                                    suggestedMax: 5,
+                                    ticks: {
+                                        stepSize: 1 
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                }
+                            },
+                            maintainAspectRatio: false
+                        }
+                    });
+                }
+
+                function calculateScores() {
+                    let totalScore = 0;
+                    const groupScores = {};
+                    const groupScoresArray = [];
+
+                    Object.keys(scoreBadges).forEach(groupName => {
+                        const groupContainer = document.querySelector(`[data-group="${groupName}"]`);
+                        const checkboxes = groupContainer.querySelectorAll('input[type="checkbox"]');
+                        const totalQuestions = checkboxes.length;
+                        let checkedCount = 0;
+                        
+                        checkboxes.forEach(cb => {
+                            if (cb.checked) checkedCount++;
+                        });
+
+                        const groupScore = (totalQuestions > 0) ? (checkedCount / totalQuestions) * 5 : 0;
+                        groupScores[groupName] = groupScore;
+                        groupScoresArray.push(groupScore); 
+                        scoreBadges[groupName].textContent = `${groupScore.toFixed(1)} / 5`;
+                    });
+
+                    Object.values(groupScores).forEach(score => {
+                        totalScore += score;
+                    });
+                    
+                    const finalAverage = totalScore / Object.keys(scoreBadges).length;
+                    
+                    const scoreText = `${finalAverage.toFixed(1)} / 5.0`;
+                    finalScoreScreenElement.textContent = scoreText;
+                    finalScorePrintElement.textContent = scoreText;
+
+                    updateRadarChart(groupScoresArray);
+                }
+
+                printButton.addEventListener('click', () => {
+                    const appName = appNameInput.value || "Reporte de Evaluación";
+                    appNameForPrint.textContent = `Reporte de Evaluación: ${appName}`;
+                    window.print();
+                });
+
+                function saveToLocalStorage() {
+                    const evaluationData = {
+                        appName: appNameInput.value,
+                        checkboxes: {}
+                    };
+                    allCheckboxes.forEach(cb => {
+                        evaluationData.checkboxes[cb.id] = cb.checked;
+                    });
+                    localStorage.setItem('acaEvaluation', JSON.stringify(evaluationData));
+                }
+
+                function loadFromLocalStorage() {
+                    const savedData = localStorage.getItem('acaEvaluation');
+                    if (savedData) {
+                        const evaluationData = JSON.parse(savedData);
+                        appNameInput.value = evaluationData.appName || '';
+                        allCheckboxes.forEach(cb => {
+                            if (evaluationData.checkboxes[cb.id]) {
+                                cb.checked = true;
+                            }
+                        });
+                    }
+                }
+
+                clearButton.addEventListener('click', () => {
+                    if (confirm('¿Estás seguro de que deseas borrar toda la evaluación?')) {
+                        localStorage.removeItem('acaEvaluation');
+                        appNameInput.value = '';
+                        allCheckboxes.forEach(cb => {
+                            cb.checked = false;
+                        });
+                        calculateScores(); 
+                    }
+                });
+
+                form.addEventListener('change', () => {
+                    calculateScores();
+                    saveToLocalStorage();
+                });
+                
+                appNameInput.addEventListener('input', saveToLocalStorage);
+
+                loadFromLocalStorage();
+                calculateScores();
+            });
+        </script>
+
+    </body>
+</html>

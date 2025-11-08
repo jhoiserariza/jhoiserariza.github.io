@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Página sobre modelos de proceso de software como CMMI, SPICE y Ágiles (Scrum, Kanban)." />
+        <meta name="author" content="Jhoiser Ariza" />
+        <title>Modelos - ACA CALIDAD DEL SOFTWARE</title>
+        
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    
+    <body class="d-flex flex-column min-vh-100">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                
+                <a class="navbar-brand" href="index.html" id="titulo">ACA CALIDAD DEL SOFTWARE</a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+                        <li class="nav-item"><a class="nav-link" href="buscar.html">BUSCADOR</a></li>
+                        <li class="nav-item"><a class="nav-link" href="evaluacion.html">EVALUADOR CUANTITATIVO</a></li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                COMPONENTES DEL PROYECTO
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="normas.html">Normas</a></li>
+                                <li><a class="dropdown-item active" aria-current="page" href="modelos.html">Modelos</a></li>
+                                <li><a class="dropdown-item" href="estandares.html">Estándares</a></li>
+                                <li><a class="dropdown-item" href="codigo.html">Código y Programación</a></li>
+                                <li><a class="dropdown-item" href="timeline.html">Línea de Tiempo</a></li>
+                                <li><a class="dropdown-item" href="recursos.html">Recursos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="conclusiones.html">Conclusiones</a></li>
+                                <li><a class="dropdown-item" href="recomendaciones.html">Recomendaciones</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <section class="py-5" id="modelos">
+            <div class="container px-lg-5">
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-10 bg-white rounded-3 shadow-sm p-4 p-lg-5 component-fade-in-up">
+
+                        <div class="text-center mb-4">
+                            <h2 class="display-5 fw-bold dynamic-gradient-text">Modelos de Proceso y Calidad</h2>
+                            <p class="fs-5 text-muted mb-0">Marcos de trabajo para la madurez y la gestión ágil</p>
+                        </div>
+
+                        <div class="accordion" id="glosarioModelos">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingModeloUno">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModeloUno" aria-expanded="true" aria-controls="collapseModeloUno">
+                                        <strong>CMMI (Capability Maturity Model Integration)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseModeloUno" class="accordion-collapse collapse show" aria-labelledby="headingModeloUno" data-bs-parent="#glosarioModelos">
+                                    <div class="accordion-body">
+                                        <p>
+                                            <strong>CMMI</strong> (Modelo de Madurez de Capacidades Integrado) no es una norma, sino un <strong>modelo de mejora de procesos</strong>. Su objetivo es medir la madurez de los procesos de una organización para desarrollar software.
+                                        </p>
+                                        <p>
+                                            En lugar de certificar el *producto*, CMMI evalúa a la *empresa* en 5 niveles de madurez:
+                                        </p>
+                                        <ul>
+                                            <li><strong>Nivel 1: Inicial</strong> (Procesos caóticos e impredecibles).</li>
+                                            <li><strong>Nivel 2: Gestionado</strong> (Procesos planificados y medidos a nivel de proyecto).</li>
+                                            <li><strong>Nivel 3: Definido</strong> (Procesos estandarizados a nivel de organización).</li>
+                                            <li><strong>Nivel 4: Gestionado Cuantitativamente</strong> (Gestión basada en estadísticas).</li>
+                                            <li><strong>Nivel 5: Optimizado</strong> (Enfoque total en la mejora continua).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingModeloDos">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModeloDos" aria-expanded="false" aria-controls="collapseModeloDos">
+                                        <strong>SPICE (ISO/IEC 33000 / 15504)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseModeloDos" class="accordion-collapse collapse" aria-labelledby="headingModeloDos" data-bs-parent="#glosarioModelos">
+                                    <div class="accordion-body">
+                                        <p>
+                                            <strong>SPICE</strong> (Software Process Improvement and Capability Determination) es un marco de trabajo de ISO (ahora parte de la familia ISO/IEC 33000) muy similar a CMMI.
+                                        </p>
+                                        <p>
+                                            Es un modelo internacional utilizado para la <strong>evaluación y mejora de los procesos</strong> de desarrollo de software. Permite a las organizaciones medir la "capacidad" de sus procesos (qué tan bien los ejecutan) y su "madurez" (qué tan definidos están).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingModeloTres">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModeloTres" aria-expanded="false" aria-controls="collapseModeloTres">
+                                        <strong>Scrum (Modelo Ágil)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseModeloTres" class="accordion-collapse collapse" aria-labelledby="headingModeloTres" data-bs-parent="#glosarioModelos">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Si bien no es un modelo de "calidad" como ISO 25010, **Scrum** es un <strong>modelo de gestión de procesos</strong> ágil. Se basa en ciclos cortos llamados "Sprints" para construir y entregar software funcional rápidamente.
+                                        </p>
+                                        <p>
+                                            Su enfoque en la <strong>inspección y adaptación continua</strong>, la retroalimentación constante del cliente y la entrega de valor tangible en cada ciclo, fomenta intrínsecamente la calidad y la mejora continua del producto y del equipo.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingModeloCuatro">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModeloCuatro" aria-expanded="false" aria-controls="collapseModeloCuatro">
+                                        <strong>Modelo en Cascada (Waterfall)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseModeloCuatro" class="accordion-collapse collapse" aria-labelledby="headingModeloCuatro" data-bs-parent="#glosarioModelos">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Es el <strong>modelo de ciclo de vida tradicional</strong> y el más antiguo. Se caracteriza por ser <strong>secuencial y lineal</strong>. El desarrollo fluye en una sola dirección ("hacia abajo", como una cascada) a través de fases fijas:
+                                        </p>
+                                        <ol>
+                                            <li>Requisitos</li>
+                                            <li>Diseño</li>
+                                            <li>Implementación (Código)</li>
+                                            <li>Verificación (Testing)</li>
+                                            <li>Mantenimiento</li>
+                                        </ol>
+                                        <p>
+                                            Su principal debilidad es su <strong>rigidez</strong>; no permite volver a una fase anterior fácilmente y no maneja bien los cambios en los requisitos, lo que dio origen a los modelos ágiles.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingModeloCinco">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseModeloCinco" aria-expanded="false" aria-controls="collapseModeloCinco">
+                                        <strong>Kanban (Modelo Ágil)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseModeloCinco" class="accordion-collapse collapse" aria-labelledby="headingModeloCinco" data-bs-parent="#glosarioModelos">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Kanban es un método ágil centrado en la <strong>visualización del flujo de trabajo</strong>. A diferencia de Scrum (que usa "Sprints" de tiempo fijo), Kanban se enfoca en el <strong>flujo continuo</strong>.
+                                        </p>
+                                        <p>
+                                            Se basa en un tablero visual (Tablero Kanban) con columnas que representan los estados del trabajo (ej. "Por Hacer", "En Proceso", "Hecho").
+                                        </p>
+                                        <p>
+                                            Sus principios clave son:
+                                        </p>
+                                        <ul>
+                                            <li><strong>Visualizar el trabajo:</strong> Ver todas las tareas en el tablero.</li>
+                                            <li><strong>Limitar el "Trabajo en Progreso" (WIP):</strong> Solo se puede trabajar en un número limitado de tareas a la vez, lo que evita cuellos de botella y mejora el enfoque.</li>
+                                            <li><strong>Gestionar el flujo:</strong> Medir y mejorar la velocidad con la que las tareas se completan.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> 
+                    </div> 
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-3 bg-dark mt-auto">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Jhoiser Ariza ACA</p></div>
+        </footer>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+</html>

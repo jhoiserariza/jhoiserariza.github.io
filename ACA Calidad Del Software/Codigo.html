@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Página sobre buenas prácticas de código del proyecto ACA." />
+        <meta name="author" content="Jhoiser Ariza" />
+        <title>Código - ACA CALIDAD DEL SOFTWARE</title>
+        
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <link href="css/estilos.css" rel="stylesheet" />
+    </head>
+    
+    <body class="d-flex flex-column min-vh-100">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                
+                <a class="navbar-brand" href="index.html" id="titulo">ACA CALIDAD DEL SOFTWARE</a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+                        <li class="nav-item"><a class="nav-link" href="buscar.html">BUSCADOR</a></li>
+                        <li class="nav-item"><a class="nav-link" href="evaluacion.html">EVALUADOR CUANTITATIVO</a></li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                COMPONENTES DEL PROYECTO
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="normas.html">Normas</a></li>
+                                <li><a class="dropdown-item" href="modelos.html">Modelos</a></li>
+                                <li><a class="dropdown-item" href="estandares.html">Estándares</a></li>
+                                <li><a class="dropdown-item active" aria-current="page" href="codigo.html">Código y Programación</a></li>
+                                <li><a class="dropdown-item" href="timeline.html">Línea de Tiempo</a></li>
+                                <li><a class="dropdown-item" href="recursos.html">Recursos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="conclusiones.html">Conclusiones</a></li>
+                                <li><a class="dropdown-item" href="recomendaciones.html">Recomendaciones</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section class="py-5" id="codigo">
+            <div class="container px-lg-5">
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-10 bg-white rounded-3 shadow-sm p-4 p-lg-5 component-fade-in-up">
+
+                        <div class="text-center mb-4">
+                            <h2 class="display-5 fw-bold dynamic-gradient-text">Código y Programación</h2>
+                            <p class="fs-5 text-muted mb-0">Aplicando las buenas prácticas de calidad en este proyecto</p>
+                        </div>
+
+                        <div class="accordion" id="glosarioCodigo">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCodigoUno">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCodigoUno" aria-expanded="true" aria-controls="collapseCodigoUno">
+                                        <strong>Separación de Responsabilidades (SoC)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseCodigoUno" class="accordion-collapse collapse show" aria-labelledby="headingCodigoUno" data-bs-parent="#glosarioCodigo">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Este proyecto sigue la práctica fundamental de la <strong>Separación de Responsabilidades</strong>. El código está dividido en tres archivos distintos:
+                                        </p>
+                                        <ul>
+                                            <li><strong>HTML (`.html`):</strong> Define la <strong>estructura</strong>.</li>
+                                            <li><strong>CSS (`.css`):</strong> Define la <strong>presentación</strong>.</li>
+                                            <li><strong>JavaScript (`.js`):</strong> Define la <strong>funcionalidad</strong>.</li>
+                                        </ul>
+                                        <p>
+                                            <strong>Beneficio:</strong> Esto mejora la <strong>Mantenibilidad</strong> (ISO 25010).
+                                        </p>
+                                        <img src="imagenes/codigo1.png" class="img-fluid rounded shadow-sm mt-3" alt="Captura de pantalla de la estructura de archivos del proyecto">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCodigoDos">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCodigoDos" aria-expanded="false" aria-controls="collapseCodigoDos">
+                                        <strong>Manejo Robusto de Errores (Try...Catch)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseCodigoDos" class="accordion-collapse collapse" aria-labelledby="headingCodigoDos" data-bs-parent="#glosarioCodigo">
+                                    <div class="accordion-body">
+                                        <p>
+                                            El código JavaScript del buscador utiliza un bloque <strong>`try...catch`</strong> para gestionar errores de forma controlada. Si la API falla o el término no se encuentra, la aplicación no "explota", sino que captura el error y muestra un mensaje claro.
+                                        </p>
+                                        <p>
+                                            <strong>Beneficio:</strong> Esto garantiza la <strong>Fiabilidad</strong> (ISO 25010) del aplicativo.
+                                        </p>
+                                        <img src="imagenes/codigo2.png" class="img-fluid rounded shadow-sm mt-3" alt="Captura de pantalla del código JavaScript mostrando Try-Catch">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCodigoTres">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCodigoTres" aria-expanded="false" aria-controls="collapseCodigoTres">
+                                        <strong>Programación Asíncrona (Async/Await)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseCodigoTres" class="accordion-collapse collapse" aria-labelledby="headingCodigoTres" data-bs-parent="#glosarioCodigo">
+                                    <div class="accordion-body">
+                                        <p>
+                                            La comunicación con la API de Wikipedia se realiza usando <strong>`async / await`</strong>. Esto evita que la página web se congele mientras espera la respuesta del servidor.
+                                        </p>
+                                        <p>
+                                            <strong>Beneficio:</strong> Esto mejora la <strong>Eficiencia de Desempeño</strong> (ISO 25010) y la <strong>Usabilidad</strong>.
+                                        </p> 
+                                        <img src="imagenes/Codigo3.png" class="img-fluid rounded shadow-sm mt-3" alt="Captura de pantalla del código JavaScript mostrando Async-Await">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCodigoCuatro">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCodigoCuatro" aria-expanded="false" aria-controls="collapseCodigoCuatro">
+                                        <strong>Legibilidad y Nomenclatura Clara</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseCodigoCuatro" class="accordion-collapse collapse" aria-labelledby="headingCodigoCuatro" data-bs-parent="#glosarioCodigo">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Se ha utilizado una <strong>nomenclatura semántica y predecible</strong> para variables, funciones, IDs de HTML y clases de CSS. Por ejemplo, se usan nombres como `id="glosarioCodigo"` en lugar de `id="ac-1"` o `id="lista"`.
+                                        </p>
+                                        <p>
+                                            El código también está indentado y comentado correctamente, lo que facilita su lectura y comprensión por parte de otros desarrolladores (o del "yo" del futuro).
+                                        </p>
+                                        <img src="imagenes/Codigo4.png" class="img-fluid rounded shadow-sm mt-3">
+                                        <p>
+                                            <strong>Beneficio:</strong> Aumenta drásticamente la <strong>Mantenibilidad</strong> (ISO 25010).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingCodigoCinco">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCodigoCinco" aria-expanded="false" aria-controls="collapseCodigoCinco">
+                                        <strong>Accesibilidad Web (a11y)</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseCodigoCinco" class="accordion-collapse collapse" aria-labelledby="headingCodigoCinco" data-bs-parent="#glosarioCodigo">
+                                    <div class="accordion-body">
+                                        <p>
+                                            El proyecto sigue prácticas de accesibilidad para asegurar que pueda ser usado por la mayor cantidad de personas posible, incluyendo aquellas con discapacidades.
+                                        </p>
+                                        <ul>
+                                            <li><strong>Contraste:</strong> Se usa texto oscuro sobre fondo blanco y texto claro sobre fondo oscuro (como en el menú).</li>
+                                            <li><strong>Atributos ARIA:</strong> Se usan atributos como `aria-current="page"` (en el link activo del menú) y `aria-label` (en el botón "hamburguesa") para dar contexto a los lectores de pantalla.</li>
+                                            <li><strong>Texto Alternativo:</strong> Todas las imágenes (como las de esta sección) incluyen un atributo `alt` que describe su contenido.</li>
+                                        </ul>
+                                        <p>
+                                            <strong>Beneficio:</strong> Mejora la <strong>Usabilidad</strong> (ISO 25010) para todos los usuarios.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div> 
+                    </div> 
+                </div>
+            </div>
+        </section> 
+
+        <footer class="py-3 bg-dark mt-auto">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Jhoiser Ariza ACA</p></div>
+        </footer>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+</html>
